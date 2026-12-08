@@ -1,0 +1,39 @@
+{
+  "uid": "demo-app-pods",
+  "title": "Demo App - Kubernetes Pods",
+  "tags": ["kubernetes", "demo-app"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "demo-app pods (namespace: default)",
+      "gridPos": {"h": 10, "w": 24, "x": 0, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "instant": true,
+          "expr": "kube_pod_info{namespace=\"default\",pod=~\".*demo-app.*\"}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Ready demo-app pods",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 10},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(kube_pod_status_ready{namespace=\"default\",condition=\"true\",pod=~\".*demo-app.*\"})"
+        }
+      ]
+    }
+  ]
+}
