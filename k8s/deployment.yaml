@@ -27,7 +27,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: demo-app
-          image: varungucpc007/demo-app:v2
+          image: varungucpc007/demo-app:v1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

@@ -9,7 +9,7 @@ import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "v2"
+VERSION = "v1"
 PORT = 8000
 
 
