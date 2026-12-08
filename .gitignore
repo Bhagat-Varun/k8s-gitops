@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+*.env
+
+# Local credentials and kubeconfigs — NEVER commit these
+.kube/
+*.kubeconfig
+kubeconfig
+argocd/local-admin-password.txt
+argocd/*password*.txt
+*.token
+*.secret
+
+# Helm chart packages
+*.tgz
+charts/*.tgz
+
+# Build output, logs, OS and editor files
+*.log
+app/dist/
+app/build/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,15 @@
+image:
+  tag: v3.8.0
+  pullPolicy: IfNotPresent
+service:
+  spec:
+    type: NodePort
+ports:
+  web:
+    nodePort: 30080
+  websecure:
+    nodePort: 30443
+ingressClass:
+  enabled: true
+  isDefaultClass: true
+  name: traefik
