@@ -3,7 +3,7 @@
 A local GitOps lab: a tiny Python HTTP API in Docker, a two-node `kind` Kubernetes cluster, Traefik ingress, Argo CD continuous delivery, and Prometheus/Grafana monitoring — all running on Windows with WSL2.
 
 - GitHub: https://github.com/Bhagat-Varun/k8s-gitops
-- Docker Hub images: `varungucpc007/demo-app:v1`, `varungucpc007/demo-app:v2`
+- Docker Hub images: `varungucpc007/demo-app:v1`, `varungucpc007/demo-app:v2`, `varungucpc007/demo-app:v3`
 - App URL: http://demo.localhost/ (via host port 80)
 - Argo CD UI: http://localhost:8080 after port-forward
 - Grafana: http://localhost:3000 after port-forward
@@ -68,7 +68,7 @@ flowchart TB
 ```
 .
 ├── app/
-│   ├── app.py                       # HTTP app with /health, VERSION = v1
+│   ├── app.py                       # Live status page (/), /stats JSON, /health probe
 │   └── Dockerfile                   # pinned base image, non-root UID 10001
 ├── argocd/
 │   ├── application.yaml             # Argo CD Application → k8s/ (automated, prune, selfHeal)
@@ -189,6 +189,7 @@ Browser: http://localhost:3000 — user `admin`, password from `cat ~/.grafana-a
 | selfHeal | `kubectl scale deployment demo-app --replicas=1` | Restored to 3 from Git |
 | Release | built/pushed `v2`, commit `591424c` changed image tag | Rolling update to v2 |
 | Rollback | `git revert 591424c` → commit `6a5fdb1` | Rolled back to v1 |
+| Live UI release | built/pushed `v3`, commit `30cd924`, added Downward API env | Animated status page with live pod stats |
 
 Useful checks:
 
@@ -217,6 +218,7 @@ git log --oneline -6
 | GitOps self-heal | `screenshots/09-gitops-selfheal.png` |
 | Release and rollback | `screenshots/10-release-rollback.png` |
 | Grafana pods | `screenshots/11-grafana-pods.png` |
+| Live status page | `screenshots/13-live-page.png` |
 
 ## Cleanup
 
