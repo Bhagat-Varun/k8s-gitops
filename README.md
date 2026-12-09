@@ -1,4 +1,4 @@
-# k8s-gitops-demo
+# k8s-gitops
 
 A local GitOps lab: a tiny Python HTTP API in Docker, a two-node `kind` Kubernetes cluster, Traefik ingress, Argo CD continuous delivery, and Prometheus/Grafana monitoring — all running on Windows with WSL2.
 
@@ -18,8 +18,8 @@ flowchart TB
   end
 
   subgraph WSL["WSL2 Ubuntu"]
-    CLI["git · kubectl v1.37.3<br/>kind v0.33.0 · Helm v4.3.3"]
-    Repo["~/k8s-gitops-demo<br/>(this repository)"]
+    CLI["git · kubectl v1.36.1<br/>kind v0.33.0 · Helm v4.3.3"]
+    Repo["~/k8s-gitops<br/>(this repository)"]
   end
 
   subgraph External["External services"]
@@ -54,7 +54,7 @@ flowchart TB
 | WSL2 Ubuntu | WSL 2 | Linux runtime on Windows |
 | Docker Desktop | 4.102.0.247973 (Engine 29.10.1) | Container runtime, WSL integration |
 | git | 2.53.0 | Source control |
-| kubectl | v1.37.3 | Cluster client |
+| kubectl | v1.36.1 | Cluster client (cluster nodes run v1.37.0) |
 | kind | v0.33.0 | Local Kubernetes clusters in Docker |
 | kind node image | `kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5` | Pinned cluster nodes |
 | Helm | v4.3.3 | Chart package manager |
@@ -80,7 +80,7 @@ flowchart TB
 ├── monitoring/
 │   ├── values.yaml                  # low-resource kube-prometheus-stack values
 │   └── demo-app-pods-dashboard.json # Grafana dashboard for demo-app pods
-├── screenshots/                     # evidence (see placeholders below)
+├── screenshots/                     # real UI captures (Argo CD, Grafana, app)
 ├── kind-config.yaml                 # 2 nodes, host 80→30080 and 443→30443
 └── traefik-values.yaml               # NodePort values for Traefik
 ```
@@ -105,7 +105,7 @@ docker run --rm alpine:3.22 echo DOCKER_WSL_INTEGRATION_OK
 Replace `varungucpc007` with your own Docker Hub username if you fork this repo.
 
 ```bash
-cd ~/k8s-gitops-demo/app
+cd ~/k8s-gitops/app
 docker build -t varungucpc007/demo-app:v1 .
 docker run -d --name demo-app-test -p 8000:8000 varungucpc007/demo-app:v1
 curl -sS http://127.0.0.1:8000/health
@@ -117,7 +117,7 @@ docker push varungucpc007/demo-app:v1
 ### 3. Create the cluster
 
 ```bash
-cd ~/k8s-gitops-demo
+cd ~/k8s-gitops
 kind create cluster --config kind-config.yaml --wait 180s
 kubectl get nodes -o wide
 ```
@@ -200,32 +200,39 @@ curl -sS -H 'Host: demo.localhost' http://127.0.0.1/
 git log --oneline -6
 ```
 
-## Screenshots (placeholders — replace with your captures)
+## Screenshots
 
-| Step | File |
+Captured from the live `gitops-demo` cluster (browser sessions against Argo CD, Grafana and the Traefik ingress). Every image below is a real capture, not a mockup.
+
+| What it proves | Image |
 |---|---|
-| System check | `screenshots/00-system-check.png` |
-| Tools verified | `screenshots/01-tools-verified.png` |
-| Repo structure | `screenshots/02-repo-structure.png` |
-| Local app test | `screenshots/03-app-local-test.png` |
-| kind cluster | `screenshots/04-kind-cluster.png` |
-| Deployment + port-forward | `screenshots/05-deployment-portforward.png` |
-| Traefik ingress | `screenshots/06-traefik-ingress.png` |
-| GitHub push | `screenshots/07-github-push.png` |
-| Docker Hub tag | `screenshots/07-dockerhub-tag.png` |
-| Argo CD Synced/Healthy | `screenshots/08-argocd-synced-healthy.png` |
-| Argo CD UI | `screenshots/08-argocd-ui.png` |
-| GitOps self-heal | `screenshots/09-gitops-selfheal.png` |
-| Release and rollback | `screenshots/10-release-rollback.png` |
-| Grafana pods | `screenshots/11-grafana-pods.png` |
-| Live status page | `screenshots/13-live-page.png` |
+| Argo CD — `demo-app` is **Synced** to `main` and **Healthy** | [08-argocd-synced-healthy.png](screenshots/08-argocd-synced-healthy.png) |
+| Argo CD — application tree with all resources healthy | [08-argocd-app-details.png](screenshots/08-argocd-app-details.png) |
+| Grafana — "Demo App - Kubernetes Pods" dashboard with live metrics | [11-grafana-pods.png](screenshots/11-grafana-pods.png) |
+| App — live v3 status page at `http://demo.localhost/` | [13-live-page.png](screenshots/13-live-page.png) |
+
+![Argo CD showing demo-app Synced and Healthy](screenshots/08-argocd-synced-healthy.png)
+
+*Argo CD: the GitOps application is Synced and Healthy.*
+
+![Argo CD application details tree](screenshots/08-argocd-app-details.png)
+
+*Argo CD: Service, Deployment, Ingress, ReplicaSets and pods are all healthy.*
+
+![Grafana Demo App - Kubernetes Pods dashboard](screenshots/11-grafana-pods.png)
+
+*Grafana: pod inventory and ready-pod count from Prometheus + kube-state-metrics.*
+
+![Live demo-app status page](screenshots/13-live-page.png)
+
+*The app page served through Traefik, showing live pod, node and request data.*
 
 ## Cleanup
 
 WSL2 terminal:
 
 ```bash
-cd ~/k8s-gitops-demo
+cd ~/k8s-gitops
 kubectl delete -f argocd/application.yaml
 helm uninstall monitoring -n monitoring
 helm uninstall traefik -n traefik
