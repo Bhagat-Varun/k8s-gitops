@@ -1,8 +1,8 @@
-# k8s-gitops
+# k8s-gitops-demo
 
 A local GitOps lab: a tiny Python HTTP API in Docker, a two-node `kind` Kubernetes cluster, Traefik ingress, Argo CD continuous delivery, and Prometheus/Grafana monitoring — all running on Windows with WSL2.
 
-- GitHub: https://github.com/Bhagat-Varun/k8s-gitops
+- GitHub: https://github.com/Bhagat-Varun/k8s-gitops-demo
 - Docker Hub images: `varungucpc007/demo-app:v1`, `varungucpc007/demo-app:v2`, `varungucpc007/demo-app:v3`
 - App URL: http://demo.localhost/ (via host port 80)
 - Argo CD UI: http://localhost:8080 after port-forward
@@ -19,11 +19,11 @@ flowchart TB
 
   subgraph WSL["WSL2 Ubuntu"]
     CLI["git · kubectl v1.36.1<br/>kind v0.33.0 · Helm v4.3.3"]
-    Repo["~/k8s-gitops<br/>(this repository)"]
+    Repo["~/k8s-gitops-demo<br/>(this repository)"]
   end
 
   subgraph External["External services"]
-    GH["GitHub repo<br/>k8s-gitops (main)"]
+    GH["GitHub repo<br/>k8s-gitops-demo (main)"]
     DH["Docker Hub<br/>varungucpc007/demo-app"]
   end
 
@@ -105,7 +105,7 @@ docker run --rm alpine:3.22 echo DOCKER_WSL_INTEGRATION_OK
 Replace `varungucpc007` with your own Docker Hub username if you fork this repo.
 
 ```bash
-cd ~/k8s-gitops/app
+cd ~/k8s-gitops-demo/app
 docker build -t varungucpc007/demo-app:v1 .
 docker run -d --name demo-app-test -p 8000:8000 varungucpc007/demo-app:v1
 curl -sS http://127.0.0.1:8000/health
@@ -117,7 +117,7 @@ docker push varungucpc007/demo-app:v1
 ### 3. Create the cluster
 
 ```bash
-cd ~/k8s-gitops
+cd ~/k8s-gitops-demo
 kind create cluster --config kind-config.yaml --wait 180s
 kubectl get nodes -o wide
 ```
@@ -232,7 +232,7 @@ Captured from the live `gitops-demo` cluster (browser sessions against Argo CD, 
 WSL2 terminal:
 
 ```bash
-cd ~/k8s-gitops
+cd ~/k8s-gitops-demo
 kubectl delete -f argocd/application.yaml
 helm uninstall monitoring -n monitoring
 helm uninstall traefik -n traefik

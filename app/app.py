@@ -123,7 +123,7 @@ PAGE = """<!doctype html>
 
   <footer>
     Live data refreshes every second from <code>/stats</code> · probes still use <code>/health</code><br>
-    Source of truth: <code>github.com/Bhagat-Varun/k8s-gitops</code> · image <code>varungucpc007/demo-app:__VERSION__</code>
+    Source of truth: <code>github.com/Bhagat-Varun/k8s-gitops-demo</code> · image <code>varungucpc007/demo-app:__VERSION__</code>
   </footer>
 </div>
 <script>
